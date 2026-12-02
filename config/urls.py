@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from matches import views as matches_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -24,6 +25,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
+    path("", matches_views.home, name="home"),
     path("admin/", admin.site.urls),
     path("partite/", include("matches.urls")),
     path("account/", include("users.urls")),

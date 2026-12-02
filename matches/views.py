@@ -44,3 +44,6 @@ def match_detail(request, token):
         "free_spots": match.max_players - confirmed.count(),
     }
     return render(request, "matches/match_detail.html", context)
+
+def home(request):
+    return render(request, "matches/home.html")
